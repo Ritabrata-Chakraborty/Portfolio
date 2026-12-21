@@ -308,7 +308,10 @@ export const portfolioData = {
       ],
       image: "org-upenn.webp",
       projects: [
-        { title: "Risk-Aware Contextual Uncertainty Resolution for Language-Guided Robots" }
+        {
+          title: "Risk-Aware Contextual Uncertainty Resolution for Language-Guided Robots",
+          bullets: ["Risk-aware decisions across task execution, active perception, human clarification, and safe abstention", "Belief-space planning and value of information for resolving task ambiguity"]
+        }
       ]
     },
     {
@@ -323,9 +326,12 @@ export const portfolioData = {
       ],
       image: "org-uber.webp",
       projects: [
-        { title: "Object Tracking and Annotation Anomaly Detection" }
+        {
+          title: "Object Tracking and Annotation Anomaly Detection",
+          bullets: ["TrackTrack-based cross-frame checks for object-association errors", "CPU-only tracking REST API on GCP with parallel video processing and result caching"]
+        }
       ],
-      techStack: "Python, C++, PyTorch, XGBoost"
+      techStack: "Python, C++, PyTorch, XGBoost, GCP, Uvicorn"
     },
     {
       institution: "National University of Singapore (NUS)",
@@ -370,7 +376,7 @@ export const portfolioData = {
       ],
       image: "org-ceeri.webp",
       projects: [
-        { title: "Multi-Critic Decomposition for Autonomous Indoor Navigation" },
+        { title: "Off-Policy Multi-Critic RL with Reward Decomposition for Indoor Exploration" },
         { title: "Monocular Vision-Based UAV Navigation for Orchard Monitoring" }
       ],
       techStack: "Python, PyTorch, ROS Noetic (with Gazebo, Rviz), AirSim, NVIDIA Jetson Orin NX"
@@ -440,7 +446,7 @@ export const portfolioData = {
     {
       category: "Relevant Courses",
       icon: "BookOpen",
-      items: ["Machine Learning", "Deep Learning", "Foundations of Data Science", "Applied Statistical Methods", "Linear Algebra", "Computer Programming", "Engineering Optimization", "Differential Equations", "Design of Machine Elements", "Digital Twins"]
+      items: ["Machine Learning", "Deep Learning", "Machine Perception", "Computer Vision", "Foundations of Data Science", "Applied Statistical Methods", "Linear Algebra", "Computer Programming", "Engineering Optimization", "Differential Equations", "Design of Machine Elements", "Digital Twins"]
     },
     {
       category: "Programming Languages",
@@ -455,12 +461,12 @@ export const portfolioData = {
     {
       category: "AI & Data Science",
       icon: "Sparkles",
-      items: ["PyTorch", "TensorFlow", "Keras", "Scikit-Learn", "XGBoost", "LightGBM", "OpenCV", "Open3D", "NumPy", "Pandas", "SciPy", "StatsModels", "Matplotlib", "Seaborn", "Weights & Biases (W&B)", "Excel"]
+      items: ["PyTorch", "TensorFlow", "Keras", "Scikit-Learn", "XGBoost", "LightGBM", "OpenCV", "Open3D", "NumPy", "Pandas", "SciPy", "StatsModels", "Matplotlib", "Seaborn", "Weights & Biases (W&B)", "Jupyter", "Excel"]
     },
     {
       category: "Cloud & MLOps",
       icon: "Cloud",
-      items: ["AWS (S3, EC2, SageMaker)", "Azure (Foundry)", "Google Cloud Platform (GCP)", "Docker", "Git", "GitHub Actions"]
+      items: ["AWS (S3, EC2, SageMaker)", "Azure (Foundry)", "Google Cloud Platform (GCP)", "REST APIs", "Docker", "ONNX", "TensorRT", "Git", "GitHub Actions"]
     },
     {
       category: "Hardware & Embedded Systems",
@@ -484,6 +490,12 @@ export const portfolioData = {
     // }
   ],
   achievements: [
+    {
+      title: "Graduate Student Member — IEEE",
+      organizer: "IEEE",
+      year: "2026",
+      links: {}
+    },
     {
       title: "Finalist — Meta PyTorch OpenEnv Hackathon",
       organizer: "Meta X Scaler School of Technology",
@@ -534,7 +546,7 @@ export const portfolioData = {
       tags: ["Vision"]
     },
     {
-      title: "Multi-Critic Decomposition for Autonomous Indoor Navigation",
+      title: "Off-Policy Multi-Critic RL with Reward Decomposition for Indoor Exploration",
       image: "proj-rl.webp",
       links: { paper: "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing", code: "https://github.com/Ritabrata-Chakraborty/Quadcopter-RL-Off-Policy-Velocity-Control" },
       tags: ["Robotics"]

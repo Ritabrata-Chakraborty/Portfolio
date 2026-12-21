@@ -198,12 +198,10 @@ source for education, publications, experience, projects, achievements, and lead
 - BARC is live: the experience entry, its two project cards, and the PPSTA poster publication are
   all uncommented in `data.ts`. (Earlier revisions of this file said to keep BARC hidden — that was
   reversed on request; the commented-out pattern itself is still the right tool for hiding entries.)
-- The résumé's **Competitive Examinations** (GRE/TOEFL/JEE) are intentionally *not* on the site.
-  Its **Professional Activities** lists IEEE graduate student membership, which is currently absent
-  from the portfolio's `achievements`.
-- The master résumé now calls the CSIR-CEERI RL work **Off-Policy Multi-Critic RL with Reward
-  Decomposition for Indoor Exploration**; the experience and project cards still use the older
-  **Multi-Critic Decomposition for Autonomous Indoor Navigation** title.
+- The résumé's **Competitive Examinations** (GRE/TOEFL/JEE) are intentionally *not* on the site;
+  its IEEE graduate student membership is included in `achievements`.
+- Retain **Computer Programming** in Relevant Courses and the **Large-Scale DRL Exploration**
+  project even when absent from the current résumé. AWS S3 is also retained from the prior skills.
 - **Deliberate divergences from the résumé — do not "fix" these to match it:**
   - The résumé's **Subject Matter Expert / Knowledge Cultivator** experience (Nov '23–Feb '24) is
     intentionally absent from `data.ts`; it was removed on request even though the résumé keeps it.
