@@ -1,62 +1,33 @@
 # Ritabrata Chakraborty — Research Portfolio
 
-Personal research portfolio site built with React, TypeScript, and Vite.
+React + TypeScript + Vite. [Live portfolio](https://ritabrata-chakraborty.github.io/Portfolio/).
 
-**Live site:** https://ritabrata-chakraborty.github.io/Portfolio/
-
----
-
-## Sections
-
-- **About** — Bio, contact links, and location
-- **Education** — UPenn (M.S.E. Robotics) and BITS Pilani (B.E. Mechanical Engineering)
-- **Experience** — Research and industry positions
-- **Publications** — Peer-reviewed papers and preprints
-- **Projects** — Filterable by tag (Robotics, Vision, Simulation, Gen-AI, CAD/FEM)
-- **Achievements** — Awards, scholarships, and leadership
-- **Blogs** — Writing and articles
-- **Skills** — Technical skills overview
-
----
-
-## Tech Stack
-
-- React 19 + TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion (`motion/react`)
-- Lucide React icons
-
----
-
-## Run Locally
-
-**Prerequisites:** Node.js
-
-```bash
-npm install
-npm run dev
+```sh
+npm ci
+npm run dev       # http://localhost:3000/Portfolio/
+npm run lint      # TypeScript check
+npm test          # content, asset, and link checks
+npm run build     # production output in dist/
 ```
 
-Open http://localhost:3000
+## Adding content
 
----
+Edit `src/data.ts`. Arrays render in source order; project tags and publication types
+produce filter buttons automatically. Add as many blogs, skill categories, service
+entries, projects, or publications as needed. No template changes are required.
 
-## Deploy
+- Images: put files in `public/` and use bare filenames. All asset paths honor Vite's base URL.
+- Links: `links: { paper: "https://…", code: "https://…" }`. Unknown link names receive a document icon.
+- Publications: peer reviews use `role: "Peer Reviewer"` and are grouped by `shortVenue`,
+  with all represented years shown. Other entries render their status, authors, and links.
+- Experience: optional shared `group` and `groupDuration` combine roles into one institution
+  entry while keeping each supervisor's projects and dates separate.
+- Service and memberships: use `service`, rather than awards or education.
+- Keep commented-out source entries hidden unless explicitly requested.
 
-The site is deployed via GitHub Pages. To build:
+`src/components/Portfolio.tsx` contains the shared section, filter, image, and link components.
+`src/index.css` owns all colors, sizing, and responsive layout. Projects use four aligned
+columns on desktop; writing reserves two columns even when only one article exists.
+Click images for the uncropped view. Light mode starts with white; section backgrounds alternate.
 
-```bash
-npm run build
-```
-
-Output goes to `dist/`. Push to `master` and GitHub Pages serves it automatically.
-
----
-
-## Contact
-
-- Email: ritabratabits[at]gmail[dot]com
-- GitHub: https://github.com/Ritabrata-Chakraborty
-- LinkedIn: https://www.linkedin.com/in/ritabrata-chakraborty-a63268251/
-- Google Scholar: https://scholar.google.com/citations?user=JikCewwAAAAJ
+Pushing `master` runs `.github/workflows/deploy.yml` and publishes `dist/` to GitHub Pages.
