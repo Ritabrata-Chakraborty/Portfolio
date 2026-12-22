@@ -35,7 +35,7 @@ const profileLinks = [
   ["googleScholar", "Google Scholar"],
   ["github", "GitHub"],
   ["linkedin", "LinkedIn"],
-  ["researchGate", "ResearchGate"],
+  ["alphaXiv", "alphaXiv"],
 ] as const;
 const publications = data.publications.filter(
   (item) => item.role !== "Peer Reviewer",

@@ -23,6 +23,7 @@ GitHub Pages uses `/Portfolio/`; keep images as bare filenames in `public/`.
 
 ## Current design preferences
 
+- Profile links use alphaXiv (https://www.alphaxiv.org/@ritabrata-chakraborty-2) instead of ResearchGate.
 - Subtitle: Robotics Researcher. Compact serif headings and title-case section headings.
 - Large, slightly tilted square portrait. Intro matches the smaller About text size.
 - No Research in Focus, contact section, Get in Touch button, or experience tech stacks.

@@ -17,8 +17,7 @@ export const portfolioData = {
     portfolio: "https://ritabrata-chakraborty.github.io/Portfolio/",
     cv: "https://drive.google.com/file/d/1MmHxbD5gJHIH4p7o5VlPfcgNlQ1qpb8B/view?usp=sharing",
     linkedin: "https://www.linkedin.com/in/ritabrata-chakraborty-a63268251/",
-    researchGate:
-      "https://www.researchgate.net/profile/Ritabrata-Chakraborty-3/research",
+    alphaXiv: "https://www.alphaxiv.org/@ritabrata-chakraborty-2",
   },
   education: [
     {
