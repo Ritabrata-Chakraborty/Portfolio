@@ -56,6 +56,18 @@ export const portfolioData = {
   ],
   publications: [
     {
+      title:
+        "Selected as Peer Reviewer for International Conference on Advanced Research in Computing (ICARC 2027).",
+      authors: "Anonymous et al.",
+      venue: "International Conference on Advanced Research in Computing",
+      shortVenue: "ICARC",
+      status: "Selected as Peer Reviewer for ICARC",
+      year: "2027",
+      type: "Conference",
+      role: "Peer Reviewer",
+      links: {},
+    },
+    {
       title: "Selected as Peer Reviewer for CVPR 2027.",
       authors: "Anonymous et al.",
       venue:
