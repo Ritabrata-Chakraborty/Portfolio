@@ -6,514 +6,1005 @@
 <title>Refined Ball Flights for the Legia–Piast Match — Flight Viewer</title>
 <meta name="description" content="439 refined airborne ball flights, 17,075 broadcast frames, 89,009 boxes across six views, and fine-tuned detector and pitch-calibration weights for the Legia–Piast match.">
 <link rel="canonical" href="https://ritabrata-chakraborty.github.io/Portfolio/flight-viewer/">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="Refined Ball Flights for the Legia–Piast Match">
 <meta property="og:description" content="439 refined airborne ball flights across six synchronized views with reprojection, smoothness, physics, and benchmark evaluation.">
 <meta property="og:url" content="https://ritabrata-chakraborty.github.io/Portfolio/flight-viewer/">
 <meta property="og:image" content="https://ritabrata-chakraborty.github.io/Portfolio/proj-flight-viewer.webp">
 <meta name="twitter:card" content="summary_large_image">
-
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f5f1;
+  --soft: #f7f7f4;
+  --ink: #252c28;
+  --muted: #647068;
+  --accent: #365a48;
+  --line: #dce2db;
+  --tint: #e6ece4;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  --bg: #f8faf9; --fg: #1a1e1d; --muted: #59625f; --rule: #dde3e1;
-  --card: #ffffff; --accent: #0f6b5c; --accent-soft: #e3f1ee; --code: #edf2f0; --head: #f0f4f3;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111615; --fg: #e8eceb; --muted: #9fa9a6; --rule: #29302e;
-    --card: #181e1d; --accent: #6fd1bd; --accent-soft: #17302b; --code: #1b2120; --head: #1d2422;
-  }
+  /* Compatibility aliases for interactive demos & decrypted vault sections */
+  --fg: var(--ink);
+  --rule: var(--line);
+  --card: var(--bg);
+  --accent-soft: var(--tint);
+  --code: var(--soft);
+  --head: var(--surface);
+  --c-ours: #365a48;
+  --c-cut: #b8841f;
+  --c-lm: #2a7f62;
+  --c-b3d: #2f6690;
+  --c-knn: #7b847e;
+  --c-loco: #8e5a7f;
 }
 :root[data-theme="dark"] {
-  --bg: #111615; --fg: #e8eceb; --muted: #9fa9a6; --rule: #29302e;
-  --card: #181e1d; --accent: #6fd1bd; --accent-soft: #17302b; --code: #1b2120; --head: #1d2422;
+  color-scheme: dark;
+  --bg: #171e1a;
+  --surface: #232e27;
+  --soft: #1d2620;
+  --ink: #e9eee8;
+  --muted: #b0bcb2;
+  --accent: #b2cdb7;
+  --line: #3d4d42;
+  --tint: #2d3b31;
+  --c-ours: #b2cdb7;
+  --c-cut: #e5b85c;
+  --c-lm: #67c2a3;
+  --c-b3d: #7eb2dd;
+  --c-knn: #9ea8a1;
+  --c-loco: #d49ec2;
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 18px/1.7 var(--serif);
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 0.96875rem/1.72 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-header { padding: 64px 0 34px; text-align: center; border-bottom: 1px solid var(--rule); }
-.kicker { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-h1 { font-size: clamp(26px, 4.2vw, 38px); line-height: 1.18; margin: 18px auto 22px; max-width: 24em; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
-.authors { font-size: 19px; margin: 0 0 8px; }
-.authors .name { white-space: nowrap; }
-.authors a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-.authors a:hover { text-decoration-color: var(--accent); }
-.affil { font: 14px/1.55 var(--sans); color: var(--muted); margin: 0; }
-.citeline { font: 13px/1.5 var(--sans); color: var(--muted); margin: 14px auto 0; max-width: 46em; text-wrap: balance; }
-.citeline a { color: var(--muted); }
-.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
-.btn {
-  display: inline-flex; align-items: center; font: 600 14px/1 var(--sans); color: var(--bg); background: var(--fg);
-  padding: 11px 20px; border: 1px solid var(--fg); border-radius: 999px; text-decoration: none; transition: opacity .15s;
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { opacity: 0.85; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-.btn.ghost { background: transparent; color: var(--fg); border-color: var(--rule); }
-.btn.ghost:hover { border-color: var(--muted); opacity: 1; }
-.btn:hover { opacity: .85; }
-section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
-h2 { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
-h3 { font: 600 16px/1.4 var(--sans); margin: 32px 0 12px; }
-p { margin: 0 0 1em; }
-section > p, section li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h1, h2, h3, h4 { font-weight: 500; }
 sub, sup { line-height: 0; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; }
-.stat { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; }
-.stat b { display: block; font: 700 26px/1.15 var(--serif); color: var(--accent); white-space: nowrap; }
-.stat small { display: block; font: 13.5px/1.45 var(--sans); color: var(--muted); margin-top: 6px; }
-.note { font: 14px/1.6 var(--sans); color: var(--muted); background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 22px 0 0; text-align: left; }
-ul.spec { margin: 0 0 1em; padding-left: 1.2em; }
-ul.spec li { margin-bottom: .4em; }
-figure { margin: 28px 0; }
-figure a { display: block; }
-figure img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; border: 1px solid var(--rule); }
-figure.narrow { max-width: 680px; margin-left: auto; margin-right: auto; }
-figure.tall { max-width: 500px; margin-left: auto; margin-right: auto; }
-figcaption { text-wrap: balance; font: 14px/1.6 var(--sans); color: var(--muted); margin: 12px auto 0; max-width: 48em; text-align: center; }
-figcaption b { color: var(--fg); }
-.table-wrap { overflow-x: auto; margin: 0 0 28px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
-table { width: 100%; border-collapse: collapse; font: 14.5px/1.45 var(--serif); }
-th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: center; vertical-align: middle; }
-th:first-child, td:first-child { text-align: left; }
-thead th { background: var(--head); font-weight: 600; font-size: 13.5px; line-height: 1.35; color: var(--fg); }
-tbody tr:last-child td { border-bottom: 0; }
-td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-tr.best td { background: var(--accent-soft); font-weight: 600; }
-tr.subhead td { background: var(--head); font-style: italic; font-weight: 600; text-align: left; font-size: 13.5px; }
-.tcap { font: 14px/1.6 var(--sans); color: var(--muted); margin: 0 auto 10px; max-width: 48em; text-align: center; text-wrap: balance; }
-.tcap b { color: var(--fg); }
-.table-wrap + .tnote { margin-top: -18px; }
-.tnote { font: 13px/1.55 var(--sans); color: var(--muted); margin: 8px auto 28px; max-width: 48em; text-align: center; text-wrap: balance; }
-pre {
-  background: var(--code); border: 1px solid var(--rule); border-radius: 8px;
-  padding: 16px 18px; overflow-x: auto; font: 13px/1.6 var(--mono); margin: 0 0 18px; white-space: pre;
+
+.wrap { max-width: 960px; margin-inline: auto; padding-inline: 28px; }
+.wrap-wide { max-width: 1120px; margin-inline: auto; padding-inline: 28px; }
+
+/* Sticky Portfolio-style header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
-code { font: .86em var(--mono); background: var(--code); padding: 1px 5px; border-radius: 4px; }
-.head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.head-row h2 { margin: 0; }
-.copy { font: 600 12px/1 var(--sans); background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+.header-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.wordmark {
+  font: 500 1.05rem/1.2 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark:hover { color: var(--accent); opacity: 1; }
+.wordmark span {
+  display: block;
+  font: 500 0.65rem/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.header-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.header-nav a {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-nav a:hover { color: var(--accent); opacity: 1; }
 .theme-toggle {
-  position: fixed; top: 14px; right: 16px; z-index: 20;
-  font: 600 12px/1 var(--sans); background: var(--card); color: var(--fg);
-  border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-.theme-toggle:hover { border-color: var(--muted); }
-a { color: var(--accent); text-underline-offset: 2px; }
-footer { padding: 32px 0 56px; font: 13px/1.7 var(--sans); color: var(--muted); text-align: center; }
-@media (max-width: 760px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero band */
+.hero-band {
+  background: var(--bg);
+  padding-block: 52px 44px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  display: inline-block;
+  font: 600 0.72rem/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.pill-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: 500 0.6875rem/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-band h1 {
+  font: 500 clamp(1.95rem, 3.8vw, 2.75rem)/1.12 var(--serif);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.hero-subtitle {
+  font: 400 clamp(1rem, 1.8vw, 1.2rem)/1.45 var(--serif);
+  color: var(--muted);
+  margin-top: 10px;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.hero-meta {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.authors {
+  font: 500 0.95rem/1.5 var(--sans);
+  color: var(--ink);
+}
+.authors a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.authors a:hover { color: var(--accent); text-decoration-color: var(--accent); opacity: 1; }
+.affil, .citeline {
+  font: 400 0.8125rem/1.55 var(--sans);
+  color: var(--muted);
+}
+.citeline a { color: var(--muted); }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  min-height: 38px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--accent);
+  font: 500 0.8125rem/1 var(--sans);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--tint); border-color: var(--accent); opacity: 1; }
+.btn.solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.btn.solid:hover { opacity: 0.9; background: var(--accent); }
+.btn svg { flex-shrink: 0; }
+
+/* Alternating full-width sections (Portfolio signature) */
+.page-section {
+  padding-block: 44px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.page-section:nth-of-type(even) {
+  background: var(--surface);
+}
+.page-section:not(.locked) > *:not(.wrap) {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+.page-section:not(.locked) > h2:first-child {
+  font: 500 1.55rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.section-heading {
+  margin-bottom: 20px;
+}
+.section-heading h2 {
+  font: 500 1.55rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.head-row h2 {
+  font: 500 1.55rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+h3 {
+  font: 500 1.15rem/1.35 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 26px 0 10px;
+}
+.page-section p + p { margin-top: 0.9em; }
+.prose { max-width: 72ch; color: var(--ink); }
+.prose p { color: var(--ink); text-wrap: pretty; }
+.lead { font-size: 1.02rem; line-height: 1.72; color: var(--ink); }
+.note {
+  font: 400 0.85rem/1.6 var(--sans);
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-top: 18px;
+}
+.note b { color: var(--ink); }
+.keywords {
+  font: 400 0.8125rem/1.6 var(--sans);
+  color: var(--muted);
+  margin-top: 16px;
+}
+.keywords b { color: var(--ink); font-weight: 600; }
+
+/* Flexible highlight cards (2 or 3 columns, never forced to 4) */
+.highlights {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.highlights.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.highlights.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.highlight-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px 18px;
+}
+.page-section:nth-of-type(odd) .highlight-card { background: var(--soft); }
+.highlight-card b {
+  display: block;
+  font: 500 1.45rem/1.15 var(--serif);
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.highlight-card small {
+  display: block;
+  font: 400 0.8125rem/1.45 var(--sans);
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Info / step cards */
+.cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px 18px;
+  font: 400 0.875rem/1.58 var(--sans);
+  color: var(--muted);
+}
+.page-section:nth-of-type(odd) .card { background: var(--soft); }
+.card b {
+  display: block;
+  font: 500 1rem/1.3 var(--serif);
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.card .tag {
+  display: inline-block;
+  font: 600 0.65rem/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--tint);
+  padding: 3px 7px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+/* Compact bullet / step lists */
+ul.brief-list, ol.steps {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+ul.brief-list li, ol.steps li { margin-bottom: 8px; padding-left: 4px; }
+ul.brief-list li b, ol.steps li b { color: var(--ink); font-weight: 600; }
+ol.steps li::marker { color: var(--accent); font-weight: 600; }
+ul.spec, ol.findings {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+ul.spec li, ol.findings li { margin-bottom: 8px; }
+ol.findings li::marker { color: var(--accent); font-weight: 600; }
+
+/* Figures with Portfolio-style thin frame + click-to-enlarge */
+figure { margin: 24px 0 0; }
+figure + figure { margin-top: 28px; }
+figure.hero-fig { margin-top: 24px; }
+figure.narrow { max-width: 680px; margin-inline: auto; }
+figure.medium { max-width: 780px; margin-inline: auto; }
+.fig-frame {
+  display: block;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+button.fig-frame {
+  width: 100%;
+  cursor: zoom-in;
+}
+.fig-frame:hover { border-color: var(--accent); }
+.fig-frame img { width: 100%; height: auto; display: block; border-radius: 2px; }
+figure img { border-radius: 4px; border: 1px solid var(--line); background: #fff; }
+.fig-frame img { border: 0; border-radius: 2px; }
+figcaption {
+  font: 400 0.8125rem/1.55 var(--sans);
+  color: var(--muted);
+  margin: 10px auto 0;
+  max-width: 62ch;
+  text-align: center;
+  text-wrap: pretty;
+}
+figcaption b { color: var(--ink); font-weight: 600; }
+.fig-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+  align-items: start;
+}
+.fig-grid-2 figure { margin: 0; }
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.trio .sub span {
+  display: block;
+  font: 500 0.78rem/1.4 var(--sans);
+  color: var(--muted);
+  text-align: center;
+  margin-top: 7px;
+}
+
+/* Tables */
+.tcap {
+  font: 400 0.8125rem/1.5 var(--sans);
+  color: var(--muted);
+  margin: 22px auto 8px;
+  max-width: 62ch;
+  text-align: center;
+}
+.tcap b { color: var(--ink); font-weight: 600; }
+.table-wrap, .table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.table-wrap.narrow { max-width: 620px; margin-inline: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.84rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+th:first-child, td:first-child, td.stage, table.text th, table.text td {
+  text-align: left;
+}
+table.text th, table.text td { white-space: normal; }
+thead th {
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tr.best td, tr.ours td { background: var(--tint); font-weight: 500; }
+tr.mean td, tr.total td { background: var(--soft); font-weight: 600; }
+tr.group td {
+  font: 600 0.72rem/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  padding-top: 14px;
+}
+td.best { color: var(--accent); font-weight: 700; }
+.tnote {
+  font: 400 0.78rem/1.5 var(--sans);
+  color: var(--muted);
+  margin: 8px auto 0;
+  max-width: 62ch;
+  text-align: center;
+}
+
+/* Equations, code & BibTeX */
+.eq {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.page-section:nth-of-type(odd) .eq { background: var(--soft); }
+.eq .where { font: 400 0.8125rem/1.55 var(--sans); color: var(--muted); margin: 8px 0 6px; }
+code {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font: 0.85em var(--mono);
+}
+pre {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font: 0.8125rem/1.6 var(--mono);
+  margin: 12px 0 0;
+  white-space: pre;
+  color: var(--ink);
+}
+.page-section:nth-of-type(even) pre { background: var(--bg); }
+.copy {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font: 500 0.75rem/1 var(--sans);
+  color: var(--accent);
+}
+.copy:hover { background: var(--tint); border-color: var(--accent); }
+
+/* Paper / Resource callout */
+.resources {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.resources .thumb {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px;
+  background: #fff;
+}
+.resources ul { margin: 0; padding-left: 1.2em; font-size: 0.92rem; }
+.resources li { margin-bottom: 8px; }
+.poster-preview {
+  display: block;
+  max-width: 440px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px;
+  background: #fff;
+}
+
+/* Locked sections (preserve pageUnlock UX) */
+.locked .lock {
+  position: relative;
+  min-height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.locked .lock-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.45;
+  border: 0;
+  border-radius: 0;
+}
+.locked .lock-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 300px;
+  padding: 32px 20px;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+.lock-panel svg { color: var(--accent); }
+.lock-title { font: 500 1.15rem/1.3 var(--serif); color: var(--ink); }
+.lock-text { font: 400 0.85rem/1.55 var(--sans); color: var(--muted); max-width: 36em; }
+.lock-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.lock-form input {
+  font: 0.85rem/1 var(--sans);
+  padding: 9px 14px;
+  min-width: 210px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.lock-form button {
+  font: 500 0.85rem/1 var(--sans);
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+}
+.lock-msg { font: 400 0.8rem/1.4 var(--sans); color: var(--accent); min-height: 1.2em; }
+.lock-request { font: 500 0.8rem/1 var(--sans); color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Interactive Demo (Ball 3D / Broadcast) */
+.demo-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font: 0.85rem/1.4 var(--sans); margin: 12px 0; }
+.demo-controls select, .demo-controls button {
+  font: 0.85rem/1 var(--sans);
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.demo-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.demo-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view3d { width: 100%; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); background: #14221a; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 0.8rem/1.4 var(--sans); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+.scrub { width: 100%; accent-color: var(--accent); }
+.status { font: 0.8125rem/1.4 var(--sans); color: var(--muted); }
+
+/* Decrypted chart support */
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart-fig { margin: 18px 0 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 16px; }
+.chart-fig h4 { font: 500 0.95rem/1.35 var(--serif); margin-bottom: 4px; }
+.chart-fig .desc { font: 0.8rem/1.45 var(--sans); color: var(--muted); margin-bottom: 8px; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font: 12px var(--sans); fill: var(--muted); }
+.chart text.cat, .chart text.val { fill: var(--ink); }
+.chart .grid { stroke: var(--line); }
+.chart .base { stroke: var(--muted); }
+.chart .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.dash { stroke-dasharray: 5 4; }
+.chart .dot { stroke: var(--bg); stroke-width: 2; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 0.78rem/1.4 var(--sans); margin-top: 8px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 4px; }
+.sw.dash { height: 3px; width: 16px; background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+.chart-tip { position: absolute; z-index: 3; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font: 0.78rem/1.5 var(--sans); box-shadow: 0 8px 24px #0002; white-space: nowrap; }
+.chart-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; margin: 4px 0 10px; background: var(--soft); }
+.chart-switch button { font: 500 0.75rem/1 var(--sans); padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
+.chart-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+/* Questionnaire (Primal World Beliefs) */
+.seg { display: inline-flex; margin: 8px 0 22px; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.seg button { font: 500 0.85rem/1 var(--sans); padding: 9px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
+.seg button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
+.qpanel[hidden] { display: none; }
+.qlead { font: 0.875rem/1.55 var(--sans); color: var(--muted); margin-bottom: 16px; }
+fieldset.q { margin: 0 0 12px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); min-width: 0; }
+fieldset.q legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; font: 500 0.975rem/1.45 var(--serif); color: var(--ink); }
+fieldset.q legend .n { display: inline-block; min-width: 1.9em; font: 600 0.8rem/1 var(--sans); color: var(--accent); }
+fieldset.q .opts { clear: both; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.opts input { position: absolute; opacity: 0; pointer-events: none; }
+.opts label { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 6px; font: 500 0.75rem/1.25 var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; background: var(--soft); cursor: pointer; }
+.opts label:hover { border-color: var(--accent); color: var(--ink); }
+.opts input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.qactions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.qactions button { font: 500 0.85rem/1 var(--sans); padding: 10px 18px; border-radius: 4px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+.qactions button.ghost { background: transparent; color: var(--accent); border-color: var(--line); }
+.qactions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.qprogress { font: 0.8125rem/1.4 var(--sans); color: var(--muted); }
+.qresults { margin-top: 24px; scroll-margin-top: 90px; }
+.rcard { padding: 14px 16px 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); }
+.rcard.main { border-color: var(--accent); }
+.rtop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.rname { font: 500 1rem/1.3 var(--serif); color: var(--ink); }
+.rdesc { font: 0.8rem/1.45 var(--sans); color: var(--muted); margin-top: 2px; }
+.rscore { font: 500 1.45rem/1 var(--serif); color: var(--accent); white-space: nowrap; }
+.rscore small { font: 400 0.8rem/1 var(--sans); color: var(--muted); }
+.rtrack { position: relative; height: 10px; margin: 18px 0 20px; border-radius: 999px; background: var(--line); }
+.rband { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--muted) 36%, var(--line)); }
+.ravg { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--muted); }
+.rref { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--ink); transform: rotate(45deg); opacity: 0.8; }
+.ryou { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--accent); }
+.rtick { position: absolute; top: 16px; transform: translateX(-50%); font: 11px/1 var(--sans); color: var(--muted); }
+.rcap { font: 0.8125rem/1.5 var(--sans); margin-top: 8px; }
+.rcap .dir { color: var(--accent); font-weight: 600; }
+.rlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 0.78rem/1.4 var(--sans); color: var(--muted); margin: 4px 0 12px; }
+.rlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.rlegend i { display: inline-block; }
+.rlegend .k-you { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.rlegend .k-avg { width: 2px; height: 12px; background: var(--muted); }
+.rlegend .k-band { width: 16px; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 36%, var(--line)); }
+.rlegend .k-ref { width: 8px; height: 8px; background: var(--ink); opacity: 0.8; transform: rotate(45deg); }
+.qnote { font: 0.78rem/1.55 var(--sans); color: var(--muted); margin-top: 20px; }
+
+/* Lightbox dialog (Portfolio style) */
+dialog.image-dialog {
+  max-width: min(1050px, 94vw);
+  max-height: 94vh;
+  width: fit-content;
+  padding: 46px 16px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 20px 80px #0006;
+}
+dialog.image-dialog::backdrop { background: #000b; }
+dialog.image-dialog img { max-height: 74vh; width: auto; max-width: 100%; margin: auto; background: #fff; border: 0; }
+dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted); margin-top: 12px; max-width: 820px; text-align: center; }
+.close-dialog {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font: 500 0.8rem/1 var(--sans);
+  color: var(--ink);
+}
+.close-dialog:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Footer */
+.site-footer {
+  padding-block: 24px 36px;
+  background: var(--bg);
+  font: 400 0.78rem/1.6 var(--sans);
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.site-footer a { color: var(--accent); }
+
+@media (max-width: 780px) {
+  .header-nav { display: none; }
+  .header-inner { justify-content: space-between; padding: 12px 20px; }
+  .wrap, .wrap-wide { padding-inline: 20px; }
+  .hero-band { padding-block: 36px 32px; }
+  .page-section { padding-block: 32px; }
+  .highlights.cols-3, .cards.cols-3, .fig-grid-2, .trio, .chart-grid { grid-template-columns: 1fr; }
+  .resources { grid-template-columns: 104px 1fr; gap: 16px; }
+  fieldset.q .opts { grid-template-columns: repeat(3, 1fr); }
+  .seg { display: flex; }
+  .seg button { flex: 1; padding: 9px 10px; font-size: 0.8rem; }
 }
 @media (max-width: 560px) {
-  body { font-size: 17px; }
-  header { padding: 48px 0 28px; }
-  section { padding: 36px 0; }
-  .stats { gap: 10px; }
-  .stat { padding: 14px; }
-  .stat b { font-size: 22px; }
-  .buttons { gap: 8px; }
-  .btn { padding: 9px 14px; font-size: 13px; }
+  .highlights.cols-2, .cards.cols-2 { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 </style>
 </head>
 <body>
-<button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
-
-<header>
-  <div class="wrap">
-    <p class="kicker">Dataset &amp; Benchmark · Flight Viewer</p>
-    <h1>Refined Ball Flights for the Legia–Piast Match</h1>
-    <p class="authors">
-      <span class="name"><a href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty</a></span>
-    </p>
-    <p class="affil">University of Pennsylvania · GRASP Laboratory</p>
-    <p class="citeline">
-      439 flights in the air, 17,075 broadcast frames, and 89,009 boxes across six views, from the match released by Grad et al. (CVPR Workshops 2026) [1].
-    </p>
-    <div class="buttons">
-      <a class="btn" href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/tree/main" target="_blank" rel="noreferrer">Code</a>
-      <a class="btn ghost" href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/tree/main/output" target="_blank" rel="noreferrer">Dataset</a>
-      <a class="btn ghost" href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/blob/main/doc/refined_flights.pdf" target="_blank" rel="noreferrer">Report (PDF)</a>
-      <a class="btn ghost" href="https://ritabrata-chakraborty.github.io/Broadcast-to-3D-Ball-Flights/" target="_blank" rel="noreferrer">Related Paper</a>
-      <a class="btn ghost" href="../">Portfolio</a>
-    </div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty<span>Dataset Brief · Flight Viewer</span></a>
+    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#evaluation">Evaluation</a><a href="#benchmark">Benchmark</a><a href="#paths">3D Paths</a></nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section>
-    <h2>At a Glance</h2>
-    <div class="stats">
-      <div class="stat"><b>439</b><small>Airborne flights (220 half 1, 219 half 2)</small></div>
-      <div class="stat"><b>5.1 → 0.88 px</b><small>3D path to original authors&rsquo; detections</small></div>
-      <div class="stat"><b>6.6 → 1.5 px</b><small>Same, fixed camera left out of the 3D</small></div>
-      <div class="stat"><b>89,009</b><small>Boxes across all six camera views</small></div>
+<section class="hero-band">
+  <div class="wrap">
+    <div class="hero-kicker-row">
+      <span class="eyebrow">Dataset & Benchmark · Flight Viewer</span>
+      
     </div>
-    <p class="note">
-      <b>Terms.</b> <i>Original</i>: data as released by Grad et al. [1]. <i>Refined</i>: our boxes, 3D paths, cameras and clock. Numbers are medians unless stated. Pixels (px) refer to a 1920-wide image. Arrows read original → refined.
-    </p>
-  </section>
+    <h1>Refined Ball Flights for the Legia–Piast Match</h1>
+    <p class="hero-subtitle">439 airborne ball flights, 17,075 broadcast frames, and 89,009 boxes across six synchronized camera views</p>
+    <div class="hero-meta">
+      <p class="authors"><a href="https://scholar.google.com/citations?user=JikCewwAAAAJ&hl=en">Ritabrata Chakraborty</a></p>
+      <p class="affil">University of Pennsylvania · GRASP Laboratory</p>
+      
+    </div>
+    <div class="hero-actions"><a class="btn solid" href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/tree/main/output">Dataset</a><a class="btn" href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a><a class="btn" href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/blob/main/doc/refined_flights.pdf">Report (PDF)</a><a class="btn" href="https://ritabrata-chakraborty.github.io/Broadcast-to-3D-Ball-Flights/">Related Paper</a></div>
+  </div>
+</section>
 
-  <section>
-    <h2>Summary</h2>
-    <p>
-      We release refined 2D boxes, 3D trajectories, corrected camera parameters, and clock offsets for <b>439 flights in the air</b> (<b>17,075 broadcast frames</b>) from the Legia–Piast match released by Grad et al. [1]. Across tests that do not take our own boxes as the truth, the refined data outperforms the original release: the distance from the 3D path to the original authors&rsquo; own ball detections drops from <b>5.1 → 0.9 px</b> (0.88 px in Table I), and with the scored fixed camera left out of the 3D reconstruction it drops from <b>6.6 → 1.5 px</b>.
-    </p>
-    <p>
-      Of 398 original windows, we kept 84, shortened 258 (165 moved the end one frame earlier to remove the contact frame), and dropped 56; none was made longer. We added 97 flights: 55 bounces, 6 throw-ins, 2 corner kicks, 7 that end outside the lines, and 27 others. Every flight holds only air time, from the frame the ball leaves one contact to the last frame before the next.
-    </p>
-    <figure class="tall">
-      <a href="assets/fig3-pipeline.webp"><img src="assets/fig3-pipeline.webp" alt="Flowchart of the nine-step cleaning process; steps 5 to 7 ran twice."></a>
-      <figcaption><b>Fig. 3.</b> The whole cleaning process. Steps 5–7 ran twice.</figcaption>
-    </figure>
-  </section>
+<main>
 
-  <section>
-    <h2>Original Against Refined: All Tests</h2>
-    <p>
-      Two data sets that differ do not show which one is right, and a path always fits the boxes it was made from. Table I therefore evaluates both sets using tests that do not take our boxes as the truth. All of them favour the refined data.
-    </p>
-    <p class="tcap"><b>Table I.</b> Original against refined: all tests.</p>
+<section id="overview" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Brief</span>
+      <h2>Overview</h2>
+    </div>
+    <p class="lead prose">Refined 2D bounding boxes, 3D trajectories, corrected camera parameters, and clock offsets for <b>439 airborne ball flights</b> (<b>17,075 broadcast frames</b>, <b>89,009 boxes</b> across six views) from the Legia–Piast match released by Grad <i>et al.</i> [1]. Every flight contains only air time, from the frame the ball leaves one contact to the last frame before the next.</p>
+    <div class="highlights cols-3">
+      <div class="highlight-card"><b>439 Flights</b><small>220 Half 1 · 219 Half 2 · 89,009 Boxes</small></div>
+      <div class="highlight-card"><b>5.1 → 0.88 px</b><small>3D Path to Original Authors' Detections</small></div>
+      <div class="highlight-card"><b>6.6 → 1.5 px</b><small>Same Test with Scored Camera Left Out</small></div>
+    </div>
+    <p class="note"><b>Window Changes:</b> Of 398 original windows, 84 were kept, 258 shortened (165 trimmed the contact frame), and 56 dropped; 97 new flights were added (55 bounces, 6 throw-ins, 2 corners, 7 out of bounds, 27 others). Pixel errors refer to 1920-wide frames; arrows read original → refined.</p>
+    <figure class="narrow">
+  <button class="fig-frame" type="button" data-lightbox="assets/fig3-pipeline.webp" data-alt="Flowchart of the nine-step cleaning process" data-cap="Figure 1: Nine-Step Cleaning Process (Steps 5–7 Run Twice)" aria-label="Enlarge Figure: Figure 1: Nine-Step Cleaning Process (Steps 5–7 Run Twice)">
+    <img src="assets/fig3-pipeline.webp" alt="Flowchart of the nine-step cleaning process" loading="lazy">
+  </button>
+  <figcaption><b>Figure 1:</b> Nine-Step Cleaning Process (Steps 5–7 Run Twice)</figcaption>
+</figure>
+  </div>
+</section>
+
+<section id="evaluation" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Validation</span>
+      <h2>Original vs. Refined</h2>
+    </div>
+    <p class="prose">All tests evaluate both releases without taking our own boxes as ground truth. Across reprojection, smoothness, physics consistency, scale, and completeness, the refined dataset improves every metric.</p>
+    <p class="tcap"><b>Table 1:</b> Headline Evaluation: Original vs. Refined Dataset</p>
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Question</th>
-            <th>Test</th>
-            <th>Original</th>
-            <th>Refined</th>
-            <th>Why it is fair</th>
-          </tr>
+          <tr><th>Test</th><th>Original</th><th>Refined</th><th>Basis</th></tr>
         </thead>
         <tbody>
-          <tr><td>Do its own 2D and 3D agree?</td><td>Box to own projected 3D (px)</td><td class="num">8.4</td><td class="num"><b>0.83</b></td><td>Each set against itself</td></tr>
-          <tr><td></td><td>Same, robust loss</td><td class="num">187</td><td class="num"><b>0.72</b></td><td>Each set against itself</td></tr>
-          <tr><td>Is the 3D on the ball?</td><td>3D to a detection (px)</td><td class="num">5.1</td><td class="num"><b>0.88</b></td><td>Judge: original authors&rsquo; detections</td></tr>
-          <tr><td>Does it hold in an unused view?</td><td>Same, fixed camera left out (px)</td><td class="num">6.6</td><td class="num"><b>1.5</b></td><td>3D rebuilt without that camera&rsquo;s ball</td></tr>
-          <tr><td>Do the cameras agree?</td><td>Gap between lines of sight (cm)</td><td class="num">17.1</td><td class="num"><b>4.3</b></td><td>Each set with its own cameras</td></tr>
-          <tr><td>Is the motion smooth?</td><td>Frame-to-frame noise (cm)</td><td class="num">3.7</td><td class="num"><b>1.3</b></td><td>Our points before any smoothing</td></tr>
-          <tr><td></td><td>Acceleration above 4<i>g</i> (% of frames)</td><td class="num">4.7</td><td class="num"><b>0.8</b></td><td>Our points before any smoothing</td></tr>
-          <tr><td>Does it follow physics?</td><td>Misfit to flight model (cm)</td><td class="num">8.5</td><td class="num"><b>3.8</b></td><td>Same model, same frames, unsmoothed</td></tr>
-          <tr><td></td><td>Same, 84 unchanged windows (cm)</td><td class="num">11.0</td><td class="num"><b>5.3</b></td><td>Same start and end for both</td></tr>
-          <tr><td>Is the scale right?</td><td>Crossbar height, really 2.50 m (m)</td><td class="num">2.63–2.66</td><td class="num"><b>2.51–2.55</b></td><td>Never used in our fits</td></tr>
-          <tr><td>Is it complete?</td><td>Frames without a 3D point</td><td class="num">322</td><td class="num"><b>0</b></td><td>Of the same 17,075 frames</td></tr>
+          <tr><td class="stage">Box to Own Projected 3D (px)</td><td>8.4</td><td class="best">0.83</td><td>Self-Consistency</td></tr>
+          <tr><td class="stage">3D Path to Authors' Detection (px)</td><td>5.1</td><td class="best">0.88</td><td>Original Detections</td></tr>
+          <tr><td class="stage">Left-Out Fixed Camera Error (px)</td><td>6.6</td><td class="best">1.5</td><td>3D Built Without Camera</td></tr>
+          <tr><td class="stage">Gap Between Lines of Sight (cm)</td><td>17.1</td><td class="best">4.3</td><td>Own Cameras</td></tr>
+          <tr><td class="stage">Frame-to-Frame Noise (cm)</td><td>3.7</td><td class="best">1.3</td><td>Unsmoothed Points</td></tr>
+          <tr><td class="stage">Misfit to Flight Model (cm)</td><td>8.5</td><td class="best">3.8</td><td>Same Model &amp; Frames</td></tr>
+          <tr><td class="stage">Crossbar Height, True 2.50 m (m)</td><td>2.63–2.66</td><td class="best">2.51–2.55</td><td>Held-Out Scale Check</td></tr>
+          <tr><td class="stage">Frames Without a 3D Point</td><td>322</td><td class="best">0</td><td>Same 17,075 Frames</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="tnote">Camera frames: rows 1–2, 82,126; row 3, 63,015; row 4, 146 random flights; lines of sight, all flights. Misfit: median over 433 flights. Loss defined under Table XII.</p>
+    <div class="fig-grid-2">
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig1-reprojection.webp" data-alt="Bar chart of median reprojection error in broadcast and cameras 01 to 05" data-cap="Figure 2: Median Distance from Projected 3D Ball to Original Detections" aria-label="Enlarge Figure: Figure 2: Median Distance from Projected 3D Ball to Original Detections">
+    <img src="assets/fig1-reprojection.webp" alt="Bar chart of median reprojection error in broadcast and cameras 01 to 05" loading="lazy">
+  </button>
+  <figcaption><b>Figure 2:</b> Median Distance from Projected 3D Ball to Original Detections</figcaption>
+</figure>
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig2-smoothness.webp" data-alt="Height and vertical acceleration plots for Flight 258" data-cap="Figure 3: Height and Vertical Acceleration for Flight 258 (Unsmoothed)" aria-label="Enlarge Figure: Figure 3: Height and Vertical Acceleration for Flight 258 (Unsmoothed)">
+    <img src="assets/fig2-smoothness.webp" alt="Height and vertical acceleration plots for Flight 258" loading="lazy">
+  </button>
+  <figcaption><b>Figure 3:</b> Height and Vertical Acceleration for Flight 258 (Unsmoothed)</figcaption>
+</figure>
+    </div>
+  </div>
+</section>
 
-    <figure class="narrow">
-      <a href="assets/fig1-reprojection.webp"><img src="assets/fig1-reprojection.webp" alt="Bar chart of median reprojection error in broadcast and cameras 01 to 05."></a>
-      <figcaption><b>Fig. 1.</b> Median distance from the projected 3D ball to a detection by the original authors. (a) Final 3D paths, 63,015 camera frames. (b) 3D rebuilt without the ball points of the scored camera, 21,401 camera frames of 146 random flights.</figcaption>
-    </figure>
-    <p>
-      Original 2D against original 3D is over 30 px apart in 20 % of broadcast frames and 49, 24, 42, 16 and 46 % in cameras 01–05 (34 % of 91,447 camera frames overall). Refined is closer to the detected ball in every camera, in 93 % of the 63,015 judged camera frames and in all 439 flights. Judged broadcast frames within 5 px rise from <b>17 % → 98 %</b>. On the first and last frame of a flight, box to own path drops from <b>7.7 → 1.0 px</b>.
-    </p>
-  </section>
-
-  <section>
-    <h2>Smoothness and Physics</h2>
-    <p>
-      In the air, only gravity, air drag and spin act on the ball, so a real path must be smooth. Before any smoothing, noise around a local curve drops from <b>3.7 → 1.3 cm</b>, and flights with acceleration above 40 m/s<sup>2</sup> (4<i>g</i>) drop from <b>169 → 59</b>. A physics model fitted to each set&rsquo;s own unsmoothed points misses the original points by <b>8.5 cm</b> and ours by <b>3.8 cm</b>; ours fits better in 373 of 433 flights, and misfit above 25 cm drops from <b>62 → 28 flights</b>.
-    </p>
-    <figure class="narrow">
-      <a href="assets/fig2-smoothness.webp"><img src="assets/fig2-smoothness.webp" alt="Height and vertical acceleration plots for Flight 258."></a>
-      <figcaption><b>Fig. 2.</b> Height and vertical acceleration in one flight (Flight 258). The noise of its original path is higher than in 75 % of the flights. The refined points are not smoothed. Dashed line: gravity alone.</figcaption>
-    </figure>
-    <p>
-      On final paths, height has one maximum and always curves down; the largest acceleration is 51 m/s<sup>2</sup>. In a fixed camera left out of the fit (139 flights), our path reaches <b>1.24 px</b> versus <b>1.28 px</b> for the best flight model.
-    </p>
-  </section>
-
-  <section>
-    <h2>Camera and Clock Corrections</h2>
-    <p>
-      Projected pitch lines initially missed the painted lines, and cameras 01 and 04 were knocked during the match. Fitting one pan, tilt, roll and zoom change per part on 24 flight frames reduces the line error on unused frames in all 15 parts (Table III). Cameras 03 and 04 drop from 1.2–1.4 → 0.2–0.3 px (their zoom was 1.0–1.3 % too large), and the largest drop is camera 01 after its second knock (5.8 → 3.2 px).
-    </p>
-    <p class="tcap"><b>Table III.</b> Camera corrections and line error on unused frames.</p>
-    <div class="table-wrap">
+<section id="benchmark" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Detectors &amp; Calibration</span>
+      <h2>Benchmark &amp; Sync</h2>
+    </div>
+    <p class="prose">Fine-tuning on the refined annotations (split into 5-minute blocks) raises ball detection AP and pitch calibration accuracy dramatically across both broadcast and fixed views. Camera and clock corrections also remove knock offsets (cameras 01 and 04) and broadcast clock drift.</p>
+    <p class="tcap"><b>Table 2:</b> Fine-Tuned vs. Off-the-Shelf Models on Held-Out Test Blocks</p>
+    <div class="table-wrap narrow">
       <table>
         <thead>
-          <tr><th>Camera</th><th>Half, from frame</th><th>Pan (deg)</th><th>Tilt (deg)</th><th>Roll (deg)</th><th>Zoom (%)</th><th>Line error (px)</th></tr>
+          <tr><th>Model / View</th><th>Before</th><th>After</th></tr>
         </thead>
         <tbody>
-          <tr><td>Broadcast</td><td>1</td><td class="num">0.007</td><td class="num">0.024</td><td class="num">0.005</td><td class="num">0.04</td><td class="num">1.98 → 1.82</td></tr>
-          <tr><td></td><td>2</td><td class="num">−0.010</td><td class="num">0.018</td><td class="num">0.024</td><td class="num">0.08</td><td class="num">2.03 → 1.85</td></tr>
-          <tr><td>01</td><td>1</td><td class="num">−0.003</td><td class="num">−0.029</td><td class="num">0.077</td><td class="num">−0.02</td><td class="num">2.71 → 2.59</td></tr>
-          <tr><td></td><td>2</td><td class="num">−0.019</td><td class="num">−0.027</td><td class="num">0.102</td><td class="num">0.05</td><td class="num">3.31 → 3.14</td></tr>
-          <tr><td></td><td>2, from 13,690</td><td class="num">−0.175</td><td class="num">0.043</td><td class="num">0.018</td><td class="num">0.04</td><td class="num">4.07 → 3.16</td></tr>
-          <tr><td></td><td>2, from 13,837</td><td class="num">−0.405</td><td class="num">0.140</td><td class="num">−0.063</td><td class="num">0.07</td><td class="num">5.79 → 3.19</td></tr>
-          <tr><td>02</td><td>1</td><td class="num">−0.004</td><td class="num">0.017</td><td class="num">0.005</td><td class="num">0.10</td><td class="num">0.23 → 0.15</td></tr>
-          <tr><td></td><td>2</td><td class="num">−0.002</td><td class="num">0.015</td><td class="num">0.006</td><td class="num">0.11</td><td class="num">0.22 → 0.17</td></tr>
-          <tr><td>03</td><td>1</td><td class="num">−0.050</td><td class="num">−0.006</td><td class="num">0.027</td><td class="num">−1.02</td><td class="num">1.20 → 0.22</td></tr>
-          <tr><td></td><td>2</td><td class="num">−0.050</td><td class="num">−0.005</td><td class="num">0.027</td><td class="num">−1.01</td><td class="num">1.22 → 0.22</td></tr>
-          <tr><td>04</td><td>1</td><td class="num">0.044</td><td class="num">0.032</td><td class="num">−0.023</td><td class="num">−1.28</td><td class="num">1.41 → 0.31</td></tr>
-          <tr><td></td><td>1, from 15,904</td><td class="num">−0.006</td><td class="num">0.024</td><td class="num">−0.030</td><td class="num">−1.24</td><td class="num">1.30 → 0.27</td></tr>
-          <tr><td></td><td>2</td><td class="num">−0.019</td><td class="num">0.012</td><td class="num">−0.026</td><td class="num">−1.27</td><td class="num">1.20 → 0.22</td></tr>
-          <tr><td>05</td><td>1</td><td class="num">−0.011</td><td class="num">−0.027</td><td class="num">0.047</td><td class="num">−0.03</td><td class="num">2.31 → 2.15</td></tr>
-          <tr><td></td><td>2</td><td class="num">−0.024</td><td class="num">−0.028</td><td class="num">0.055</td><td class="num">−0.04</td><td class="num">2.50 → 2.28</td></tr>
+          <tr><td class="stage">YOLO26m Ball AP (Broadcast, %)</td><td>32.7</td><td class="best">94.4</td></tr>
+          <tr><td class="stage">RF-DETR Small Ball AP (Broadcast, %)</td><td>43.3</td><td class="best">94.8</td></tr>
+          <tr><td class="stage">YOLO26m Ball AP (Fixed 01–05, %)</td><td>11.3</td><td class="best">93.6</td></tr>
+          <tr><td class="stage">RF-DETR Small Ball AP (Fixed 01–05, %)</td><td>13.5</td><td class="best">94.5</td></tr>
+          <tr><td class="stage">PnLCalib Line Error (Broadcast, px)</td><td>3.7</td><td class="best">2.3</td></tr>
+          <tr><td class="stage">PnLCalib Line Error (Fixed 01–05, px)</td><td>4.0</td><td class="best">2.3</td></tr>
         </tbody>
       </table>
     </div>
-
-    <p class="tcap"><b>Table IV.</b> Height correction of the broadcast camera (14,436 ball positions).</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Quantity</th><th>Half 1</th><th>Half 2</th></tr></thead>
-        <tbody>
-          <tr><td>Vertical zoom over horizontal zoom</td><td class="num">+3.9 %</td><td class="num">+4.0 %</td></tr>
-          <tr><td>Image centre, lower by (px)</td><td class="num">65</td><td class="num">73</td></tr>
-          <tr><td>Camera position, lower by (m)</td><td class="num">1.13</td><td class="num">1.17</td></tr>
-          <tr><td>Crossbar (really 2.50 m), before (m)</td><td class="num">2.63–2.66</td><td class="num">2.64–2.65</td></tr>
-          <tr class="best"><td>Crossbar, after (m)</td><td class="num">2.51–2.55</td><td class="num">2.52–2.53</td></tr>
-        </tbody>
-      </table>
+    <div class="fig-grid-2">
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig5-benchmark.webp" data-alt="Before and after fine-tuning bars for ball detector and PnLCalib" data-cap="Figure 4: Ball Detector and Camera Calibration Before vs. After Fine-Tuning" aria-label="Enlarge Figure: Figure 4: Ball Detector and Camera Calibration Before vs. After Fine-Tuning">
+    <img src="assets/fig5-benchmark.webp" alt="Before and after fine-tuning bars for ball detector and PnLCalib" loading="lazy">
+  </button>
+  <figcaption><b>Figure 4:</b> Ball Detector and Camera Calibration Before vs. After Fine-Tuning</figcaption>
+</figure>
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig4-clock-shift.webp" data-alt="Shift of the broadcast clock per flight across both halves" data-cap="Figure 5: Broadcast Clock Shift per Flight Across Both Halves" aria-label="Enlarge Figure: Figure 5: Broadcast Clock Shift per Flight Across Both Halves">
+    <img src="assets/fig4-clock-shift.webp" alt="Shift of the broadcast clock per flight across both halves" loading="lazy">
+  </button>
+  <figcaption><b>Figure 5:</b> Broadcast Clock Shift per Flight Across Both Halves</figcaption>
+</figure>
     </div>
+  </div>
+</section>
 
-    <p>
-      The cameras did not start together, and the broadcast clock drifts. Before correction, the original 3D is 0.3 frames (half 1) and 0.6 frames (half 2) off the broadcast; a ball at 25 m/s moves 1 m per frame. The 95 % intervals of the estimated camera offsets reach at most 0.04 frames from the estimate (Table V). The shift per flight stays between −0.55 and +0.35 frames in 90 % of flights, and 17 flights have an internal jump of 0.2 to 0.95 frames (in flight 10, the second shift takes broadcast error from 7.9 to 1.5 px).
-    </p>
-    <p class="tcap"><b>Table V.</b> Offset to the broadcast in frames, with 95 % intervals.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Camera</th><th>Half 1</th><th>Half 2</th></tr></thead>
-        <tbody>
-          <tr><td>01</td><td class="num">−1496.78 [−1496.82, −1496.75]</td><td class="num">3.49 [3.46, 3.51]</td></tr>
-          <tr><td>02</td><td class="num">2.57 [2.54, 2.60]</td><td class="num">2.52 [2.50, 2.53]</td></tr>
-          <tr><td>03</td><td class="num">33.90 [33.87, 33.92]</td><td class="num">58.67 [58.65, 58.69]</td></tr>
-          <tr><td>04</td><td class="num">2.66 [2.64, 2.67]</td><td class="num">2.49 [2.48, 2.50]</td></tr>
-          <tr><td>05</td><td class="num">5.70 [5.68, 5.73]</td><td class="num">5.84 [5.81, 5.86]</td></tr>
-        </tbody>
-      </table>
+<section id="paths" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Dataset</span>
+      <h2>Flight Statistics &amp; 3D Paths</h2>
     </div>
-    <figure class="narrow">
-      <a href="assets/fig4-clock-shift.webp"><img src="assets/fig4-clock-shift.webp" alt="Shift of the broadcast clock per flight across both halves."></a>
-      <figcaption><b>Fig. 4.</b> Shift of the broadcast clock for each flight, on top of Table V. Open dots: shift after a jump inside the flight. Top: half 1. Bottom: half 2.</figcaption>
-    </figure>
-  </section>
-
-  <section>
-    <h2>Benchmark: Detectors and Calibration</h2>
-    <p>
-      To test whether the refined annotations help train a ball detector and a camera calibration model, the match is split into 5-minute blocks (train, val, test). Test blocks are minutes 20–30 of half 1 and 10–15 and 45–50 of half 2 (Table VI). Broadcast and fixed cameras are trained separately.
-    </p>
-    <p class="tcap"><b>Table VI.</b> Benchmark data, both halves.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Views</th><th>Used for</th><th>Train</th><th>Val</th><th>Test</th></tr></thead>
-        <tbody>
-          <tr><td>Broadcast</td><td>Ball images</td><td class="num">10,673</td><td class="num">874</td><td class="num">2,127</td></tr>
-          <tr><td>Broadcast</td><td>Pitch frames</td><td class="num">1,923</td><td class="num">300</td><td class="num">558</td></tr>
-          <tr><td>Fixed cameras 01–05</td><td>Ball images</td><td class="num">24,615</td><td class="num">1,347</td><td class="num">2,670</td></tr>
-          <tr><td>Fixed cameras 01–05</td><td>Pitch frames</td><td class="num">1,923</td><td class="num">299</td><td class="num">560</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tnote">Ball: train and val are 640 px crops, test is full frames.</p>
-
-    <figure class="narrow">
-      <a href="assets/fig5-benchmark.webp"><img src="assets/fig5-benchmark.webp" alt="Before and after fine-tuning bars for YOLO26m ball detector and PnLCalib."></a>
-      <figcaption><b>Fig. 5.</b> Before and after training on the refined annotations, test frames of both halves. (a) Ball detector. (b) Camera calibration.</figcaption>
-    </figure>
-
-    <p class="tcap"><b>Table VII.</b> Ball detectors on the test frames, both halves.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Detector</th><th>AP, centre (%)</th><th>AP50 (%)</th><th>Best box right (%)</th><th>Recall (%)</th><th>Precision (%)</th><th>False per frame</th><th>Error (px)</th></tr>
-        </thead>
-        <tbody>
-          <tr class="subhead"><td colspan="8">Broadcast, 2,097 balls in 2,119 test frames</td></tr>
-          <tr class="best"><td>YOLO26m, fine-tuned</td><td class="num">94.4 [92.8, 96.1]</td><td class="num">94.3</td><td class="num">93.6</td><td class="num">88.8</td><td class="num">97.2</td><td class="num">0.03</td><td class="num">0.19</td></tr>
-          <tr class="best"><td>RF-DETR Small, fine-tuned</td><td class="num">94.8 [92.8, 96.8]</td><td class="num">94.1</td><td class="num">92.6</td><td class="num">87.5</td><td class="num">98.7</td><td class="num">0.01</td><td class="num">0.17</td></tr>
-          <tr><td>YOLO26m, COCO weights</td><td class="num">32.7 [26.6, 39.7]</td><td class="num">32.5</td><td class="num">37.7</td><td class="num">41.4</td><td class="num">35.2</td><td class="num">0.75</td><td class="num">0.45</td></tr>
-          <tr><td>RF-DETR Small, COCO weights</td><td class="num">43.3 [37.1, 50.0]</td><td class="num">43.1</td><td class="num">45.5</td><td class="num">45.6</td><td class="num">47.7</td><td class="num">0.50</td><td class="num">0.44</td></tr>
-          <tr><td>YOLO11-L, SoccerNet-v3D</td><td class="num">47.8 [40.8, 56.5]</td><td class="num">47.7</td><td class="num">49.5</td><td class="num">42.9</td><td class="num">55.4</td><td class="num">0.34</td><td class="num">0.31</td></tr>
-          <tr><td>Released detections</td><td class="num">76.3 [69.9, 83.2]</td><td class="num">76.2</td><td class="num">75.6</td><td class="num">74.7</td><td class="num">88.1</td><td class="num">0.10</td><td class="num">0.37</td></tr>
-          <tr class="subhead"><td colspan="8">Fixed cameras 01–05, 2,346 balls in 2,657 test frames</td></tr>
-          <tr class="best"><td>YOLO26m, fine-tuned</td><td class="num">93.6 [92.5, 94.7]</td><td class="num">93.0</td><td class="num">92.9</td><td class="num">85.5</td><td class="num">98.5</td><td class="num">0.01</td><td class="num">0.14</td></tr>
-          <tr class="best"><td>RF-DETR Small, fine-tuned</td><td class="num">94.5 [93.3, 95.8]</td><td class="num">93.3</td><td class="num">92.8</td><td class="num">88.2</td><td class="num">95.7</td><td class="num">0.04</td><td class="num">0.14</td></tr>
-          <tr><td>YOLO26m, COCO weights</td><td class="num">11.3 [8.7, 15.0]</td><td class="num">11.2</td><td class="num">21.5</td><td class="num">18.9</td><td class="num">23.9</td><td class="num">0.53</td><td class="num">0.37</td></tr>
-          <tr><td>RF-DETR Small, COCO weights</td><td class="num">13.5 [10.1, 18.4]</td><td class="num">13.2</td><td class="num">20.6</td><td class="num">19.2</td><td class="num">20.5</td><td class="num">0.66</td><td class="num">0.24</td></tr>
-          <tr><td>YOLO11-L, SoccerNet-v3D</td><td class="num">10.0 [7.9, 12.8]</td><td class="num">8.8</td><td class="num">12.1</td><td class="num">50.7</td><td class="num">10.3</td><td class="num">3.91</td><td class="num">0.28</td></tr>
-          <tr><td>Released detections</td><td class="num">63.7 [58.0, 70.5]</td><td class="num">63.4</td><td class="num">63.5</td><td class="num">58.6</td><td class="num">97.4</td><td class="num">0.01</td><td class="num">0.29</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tnote">Centre: within 5 px of the true centre at 1920 wide. AP50: overlap (IoU) of at least 0.5. Best box right: highest-scoring box is on the ball. Recall, precision, false boxes and error: at best validation F1. Brackets: 95 % interval over whole flights.</p>
-
-    <p class="tcap"><b>Table VIII.</b> PnLCalib on the test frames, both halves.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>View</th><th>Weights</th><th>Points found (%)</th><th>Camera found (%)</th><th>Line error (px)</th><th>&lt;5 px (%)</th><th>&lt;10 px (%)</th><th>Focal error (%)</th><th>Position error (m)</th><th>To paint (px)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Broadcast</td><td>Original weights</td><td class="num">85</td><td class="num">100</td><td class="num">3.7</td><td class="num">82</td><td class="num">98</td><td class="num">2.3</td><td class="num">1.4</td><td class="num">2.0</td></tr>
-          <tr class="best"><td>Broadcast</td><td>Fine-tuned</td><td class="num">99</td><td class="num">100</td><td class="num">2.3</td><td class="num">99</td><td class="num">100</td><td class="num">1.5</td><td class="num">1.2</td><td class="num">1.5</td></tr>
-          <tr><td>Fixed 01–05</td><td>Original weights</td><td class="num">49</td><td class="num">100</td><td class="num">4.0</td><td class="num">63</td><td class="num">78</td><td class="num">1.4</td><td class="num">1.3</td><td class="num">2.5</td></tr>
-          <tr class="best"><td>Fixed 01–05</td><td>Fine-tuned</td><td class="num">99</td><td class="num">100</td><td class="num">2.3</td><td class="num">100</td><td class="num">100</td><td class="num">0.4</td><td class="num">0.4</td><td class="num">1.5</td></tr>
-          <tr><td>Camera 01</td><td>Original / Fine-tuned</td><td class="num">23 / 99</td><td class="num">100 / 100</td><td class="num">5.0 / 2.2</td><td class="num">49 / 100</td><td class="num">86 / 100</td><td class="num">1.0 / 0.2</td><td class="num">1.1 / 0.2</td><td class="num">2.5 / 1.5</td></tr>
-          <tr><td>Camera 02</td><td>Original / Fine-tuned</td><td class="num">74 / 100</td><td class="num">100 / 100</td><td class="num">3.4 / 2.1</td><td class="num">90 / 100</td><td class="num">99 / 100</td><td class="num">1.6 / 0.2</td><td class="num">0.9 / 0.3</td><td class="num">2.0 / 1.5</td></tr>
-          <tr><td>Camera 03</td><td>Original / Fine-tuned</td><td class="num">67 / 100</td><td class="num">100 / 100</td><td class="num">3.3 / 2.2</td><td class="num">94 / 100</td><td class="num">99 / 100</td><td class="num">1.0 / 0.8</td><td class="num">0.8 / 0.5</td><td class="num">2.5 / 1.5</td></tr>
-          <tr><td>Camera 04</td><td>Original / Fine-tuned</td><td class="num">49 / 100</td><td class="num">100 / 100</td><td class="num">3.7 / 2.2</td><td class="num">76 / 100</td><td class="num">92 / 100</td><td class="num">1.7 / 0.8</td><td class="num">1.4 / 0.5</td><td class="num">2.5 / 1.5</td></tr>
-          <tr><td>Camera 05</td><td>Original / Fine-tuned</td><td class="num">27 / 96</td><td class="num">100 / 100</td><td class="num">84.1 / 2.7</td><td class="num">7 / 100</td><td class="num">13 / 100</td><td class="num">1.4 / 0.5</td><td class="num">23.1 / 0.5</td><td class="num">6.0 / 1.5</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tnote">Points found: pitch points placed within 10 px. Line error: median distance between the pitch lines drawn by the found and by our camera.</p>
-
-    <p class="tcap"><b>Table IX.</b> Ball AP (centre, %) by fixed camera, both halves.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Detector</th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th></tr></thead>
-        <tbody>
-          <tr class="best"><td>YOLO26m, fine-tuned</td><td class="num">94</td><td class="num">93</td><td class="num">94</td><td class="num">92</td><td class="num">96</td></tr>
-          <tr class="best"><td>RF-DETR Small, fine-tuned</td><td class="num">94</td><td class="num">94</td><td class="num">94</td><td class="num">94</td><td class="num">96</td></tr>
-          <tr><td>YOLO26m, COCO weights</td><td class="num">6</td><td class="num">18</td><td class="num">13</td><td class="num">12</td><td class="num">28</td></tr>
-          <tr><td>RF-DETR Small, COCO weights</td><td class="num">10</td><td class="num">26</td><td class="num">13</td><td class="num">14</td><td class="num">18</td></tr>
-          <tr><td>YOLO11-L, SoccerNet-v3D</td><td class="num">6</td><td class="num">14</td><td class="num">10</td><td class="num">11</td><td class="num">22</td></tr>
-          <tr><td>Released detections</td><td class="num">61</td><td class="num">64</td><td class="num">65</td><td class="num">64</td><td class="num">64</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <h2>Flight Statistics &amp; 3D Views</h2>
-    <p>
-      The median flight spans 32 frames, 1.2 s (1.24 s in Table XI), reaches 2.8 m high, starts at 13.2 m/s, and covers 12.2 m on the ground. 122 flights rise above 5 m and 26 above 10 m. The ball is visible in 93 % of boxes, partly covered in 7 %, and hidden in 0.5 %.
-    </p>
-    <p class="tcap"><b>Table X.</b> Size of the refined set.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Measure</th><th>Half 1</th><th>Half 2</th><th>Total</th></tr></thead>
-        <tbody>
-          <tr><td>Flights</td><td class="num">220</td><td class="num">219</td><td class="num"><b>439</b></td></tr>
-          <tr><td>Broadcast frames, each with a 3D point</td><td class="num">8,591</td><td class="num">8,484</td><td class="num"><b>17,075</b></td></tr>
-          <tr><td>Boxes over all six cameras</td><td class="num">44,209</td><td class="num">44,800</td><td class="num"><b>89,009</b></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="tcap"><b>Table XI.</b> Statistics per flight.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Quantity</th><th>Min.</th><th>10 %</th><th>Median</th><th>90 %</th><th>Max.</th></tr></thead>
-        <tbody>
-          <tr><td>Duration (s)</td><td class="num">0.24</td><td class="num">0.72</td><td class="num">1.24</td><td class="num">2.76</td><td class="num">4.44</td></tr>
-          <tr><td>Highest point (m)</td><td class="num">0.4</td><td class="num">1.1</td><td class="num">2.8</td><td class="num">8.0</td><td class="num">18.5</td></tr>
-          <tr><td>Starting speed (m/s)</td><td class="num">1.9</td><td class="num">6.6</td><td class="num">13.2</td><td class="num">26.2</td><td class="num">31.9</td></tr>
-          <tr><td>Ground distance (m)</td><td class="num">1.1</td><td class="num">3.8</td><td class="num">12.2</td><td class="num">40.6</td><td class="num">64.0</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <figure class="narrow">
-      <a href="assets/fig6-flight-stats.webp"><img src="assets/fig6-flight-stats.webp" alt="Distribution histograms of duration, highest point, starting speed, and ground distance."></a>
-      <figcaption><b>Fig. 6.</b> Distribution of the 439 refined flights. The line marks the median.</figcaption>
-    </figure>
-
-    <figure class="narrow">
-      <a href="assets/fig7-frames-per-flight.webp"><img src="assets/fig7-frames-per-flight.webp" alt="Histograms of frames per flight for half 1 and half 2."></a>
-      <figcaption><b>Fig. 7.</b> Number of frames per flight, in bins of five frames. Top: half 1 (220 flights, median 31.5 frames). Bottom: half 2 (219 flights, median 32). The number of flights is written above each bar.</figcaption>
-    </figure>
-
+    <p class="prose">The median flight spans <b>32 frames</b> (1.24&nbsp;s), peaks at <b>2.8&nbsp;m</b> height, launches at <b>13.2&nbsp;m/s</b>, and covers <b>12.2&nbsp;m</b> across the pitch. 122 flights rise above 5&nbsp;m and 26 above 10&nbsp;m.</p>
     <figure>
-      <a href="assets/fig8-3d-paths.webp"><img src="assets/fig8-3d-paths.webp" alt="All 439 refined 3D ball flight paths over the pitch lines and goals."></a>
-      <figcaption><b>Fig. 8.</b> All refined 3D paths over the pitch lines and goals. Left: half 1 (220 flights). Right: half 2 (219 flights). Colour gives the minute of the half at which the flight starts (yellow from minute 45 on). The two corner views are isometric: all three axes have the same scale.</figcaption>
-    </figure>
-
-    <p class="tcap"><b>Table XII.</b> Box to projected 3D ball, replacing one part at a time.</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Boxes</th><th>3D path</th><th>Cameras and clock</th><th>Median (px)</th><th>90 % (px)</th><th>Loss</th></tr></thead>
-        <tbody>
-          <tr><td>Original</td><td>Original</td><td>Original</td><td class="num">8.41</td><td class="num">210</td><td class="num">187</td></tr>
-          <tr><td>Refined</td><td>Original</td><td>Original</td><td class="num">4.57</td><td class="num">13.1</td><td class="num">23.4</td></tr>
-          <tr><td>Refined</td><td>Original</td><td>Refined<sup>a</sup></td><td class="num">3.27</td><td class="num">7.3</td><td class="num">16.7</td></tr>
-          <tr><td>Original</td><td>Refined</td><td>Refined</td><td class="num">1.54</td><td class="num">209</td><td class="num">171</td></tr>
-          <tr class="best"><td>Refined</td><td>Refined</td><td>Refined</td><td class="num">0.83</td><td class="num">2.0</td><td class="num">0.72</td></tr>
-        </tbody>
-      </table>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig8-3d-paths.webp" data-alt="All 439 refined 3D ball flight paths over the pitch lines and goals" data-cap="Figure 6: All 439 Refined 3D Ball Flight Paths" aria-label="Enlarge Figure: Figure 6: All 439 Refined 3D Ball Flight Paths">
+    <img src="assets/fig8-3d-paths.webp" alt="All 439 refined 3D ball flight paths over the pitch lines and goals" loading="lazy">
+  </button>
+  <figcaption><b>Figure 6:</b> All 439 Refined 3D Ball Flight Paths (Left: Half 1; Right: Half 2)</figcaption>
+</figure>
+    <div class="fig-grid-2">
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig6-flight-stats.webp" data-alt="Distribution histograms of duration, highest point, starting speed, and ground distance" data-cap="Figure 7: Distributions of Duration, Peak Height, Speed, and Distance" aria-label="Enlarge Figure: Figure 7: Distributions of Duration, Peak Height, Speed, and Distance">
+    <img src="assets/fig6-flight-stats.webp" alt="Distribution histograms of duration, highest point, starting speed, and ground distance" loading="lazy">
+  </button>
+  <figcaption><b>Figure 7:</b> Distributions of Duration, Peak Height, Speed, and Distance</figcaption>
+</figure>
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fig7-frames-per-flight.webp" data-alt="Histograms of frames per flight for half 1 and half 2" data-cap="Figure 8: Frames per Flight for Half 1 and Half 2" aria-label="Enlarge Figure: Figure 8: Frames per Flight for Half 1 and Half 2">
+    <img src="assets/fig7-frames-per-flight.webp" alt="Histograms of frames per flight for half 1 and half 2" loading="lazy">
+  </button>
+  <figcaption><b>Figure 8:</b> Frames per Flight for Half 1 (Median 31.5) and Half 2 (Median 32)</figcaption>
+</figure>
     </div>
-    <p class="tnote"><sup>a</sup>179 frames fewer, where the original 3D has a gap. All other rows: the same 82,126 frames. Loss: mean of <i>s</i><sup>2</sup>(√(1 + (<i>e</i>/<i>s</i>)<sup>2</sup>) − 1) over the errors <i>e</i>, <i>s</i> = 3 px.</p>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="head-row">
-      <h2>Repository Usage</h2>
-      <button class="copy" type="button" data-copy="usage-cmd">Copy</button>
+<section id="notes" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Access</span>
+      <h2>License &amp; Notes</h2>
     </div>
-    <pre id="usage-cmd">git clone https://github.com/Ritabrata-Chakraborty/Flight-Viewer.git
-cd Flight-Viewer
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[test]'
-
-# Standalone checks using output/annotations.csv
-python scripts/score_annotations.py
-python -m pytest</pre>
-  </section>
-
-  <section>
-    <h2>License &amp; Data Access</h2>
-    <p class="note">
-      <b>Non-commercial use only.</b> The code, refined annotations, and fine-tuned weights in the Flight Viewer repository are provided for non-commercial research and educational use only and may not be used for commercial purposes.
-    </p>
-    <p class="note">
-      <b>Original match data.</b> Match videos and image frames are not redistributed. If you need the flight frames and videos, you must contact the original authors (Grad et al. [1]) directly for their data.
-    </p>
-  </section>
-
-  <section>
-    <h2>Reference</h2>
-    <p class="note">
-      [1] Ł. Grad, K. M. Czajkowski, and A. Varashylau, &ldquo;Physics-based 3D ball trajectory reconstruction from monocular soccer video: A multi-model benchmark,&rdquo; in <i>Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR) Workshops</i>, 2026, pp. 9940–9948.
-    </p>
-  </section>
+    <p class="note" style="margin-top:0"><b>Non-Commercial Research Only.</b> Code, refined annotations, and fine-tuned weights are hosted on <a href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer">GitHub</a>. Match videos and frames are not redistributed; please contact the original authors (Grad <i>et al.</i> [1]) directly.</p>
+    <p class="note"><b>[1]</b> Ł. Grad, K. M. Czajkowski, and A. Varashylau, &ldquo;Physics-based 3D ball trajectory reconstruction from monocular soccer video: A multi-model benchmark,&rdquo; in <i>Proc. IEEE/CVF CVPR Workshops</i>, 2026, pp. 9940–9948.</p>
+  </div>
+</section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    Refined Ball Flights for the Legia–Piast Match · <a href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty</a>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Refined Ball Flights · Non-Commercial Research Use Only · Data Source: Grad <i>et al.</i> [1]</span>
+    <span><a href="https://ritabrata-chakraborty.github.io/Portfolio/">Back to Portfolio</a></span>
   </div>
 </footer>
 
+<dialog class="image-dialog" id="lightbox" aria-label="Enlarged Figure">
+  <button class="close-dialog" type="button" onclick="this.closest('dialog').close()">Close</button>
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-cap"></p>
+</dialog>
 <script>
-const btn = document.getElementById("themeBtn");
-const root = document.documentElement;
-const saved = localStorage.getItem("fv-theme");
-if (saved) root.setAttribute("data-theme", saved);
-btn.addEventListener("click", () => {
-  const dark = root.getAttribute("data-theme") === "dark" ||
-    (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
-  const next = dark ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  localStorage.setItem("fv-theme", next);
-});
-document.querySelectorAll(".copy").forEach((el) => {
-  el.addEventListener("click", async () => {
-    const target = document.getElementById(el.dataset.copy);
-    if (!target) return;
-    await navigator.clipboard.writeText(target.textContent);
-    const old = el.textContent;
-    el.textContent = "Copied";
-    setTimeout(() => (el.textContent = old), 1400);
-  });
-});
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  function syncLabel(){
+    var dark=document.documentElement.dataset.theme==='dark';
+    if(btn){
+      btn.textContent=dark?'Light':'Dark';
+      btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+    }
+  }
+  syncLabel();
+  if(btn){
+    btn.addEventListener('click',function(){
+      var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      document.documentElement.dataset.theme=next;
+      try{localStorage.setItem('theme',next);}catch(e){}
+      syncLabel();
+    });
+  }
+  var dlg=document.getElementById('lightbox'),img=document.getElementById('lightbox-img'),cap=document.getElementById('lightbox-cap');
+  if(dlg){
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+    document.querySelectorAll('[data-lightbox]').forEach(function(el){
+      el.addEventListener('click',function(){
+        img.src=el.getAttribute('data-lightbox');
+        img.alt=el.getAttribute('data-alt')||'';
+        cap.textContent=el.getAttribute('data-cap')||'';
+        dlg.showModal();
+      });
+    });
+  }
+})();
 </script>
+
+
 </body>
 </html>
