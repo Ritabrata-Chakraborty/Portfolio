@@ -743,7 +743,8 @@ export const portfolioData = {
       tags: ["Vision"],
     },
     {
-      title: "Flight Viewer — 3D Airborne Soccer Ball Flights Dataset",
+      title:
+        "Curating Physically Consistent 3D Ball Trajectories and Synchronized Cameras in Multi-View Soccer",
       image: "proj-flight-viewer.webp",
       links: {
         project:
