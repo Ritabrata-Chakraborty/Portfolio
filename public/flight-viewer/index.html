@@ -788,7 +788,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty<span>Dataset Brief · Flight Viewer</span></a>
-    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#evaluation">Evaluation</a><a href="#benchmark">Benchmark</a><a href="#paths">3D Paths</a></nav>
+    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#evaluation">Evaluation</a><a href="#benchmark">Benchmark</a><a href="#paths">3D Paths</a><a href="#resources">Resources</a><a href="#citation">Citation</a></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
@@ -946,17 +946,44 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
   </div>
 </section>
 
-<section id="notes" class="page-section">
+<section id="resources" class="page-section">
   <div class="wrap">
     <div class="section-heading">
-      <span class="eyebrow">Access</span>
-      <h2>License &amp; Notes</h2>
+      <span class="eyebrow">Materials</span>
+      <h2>Resources</h2>
     </div>
-    <p class="note" style="margin-top:0"><b>Non-Commercial Research Only.</b> Code, refined annotations, and fine-tuned weights are hosted on <a href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer">GitHub</a>. Match videos and frames are not redistributed; please contact the original authors (Grad <i>et al.</i> [1]) directly.</p>
-    <p class="note"><b>[1]</b> Ł. Grad, K. M. Czajkowski, and A. Varashylau, &ldquo;Physics-based 3D ball trajectory reconstruction from monocular soccer video: A multi-model benchmark,&rdquo; in <i>Proc. IEEE/CVF CVPR Workshops</i>, 2026, pp. 9940–9948.</p>
+    <ul class="brief-list prose" style="margin-top:0"><li><a href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/blob/main/doc/refined_flights.pdf">Technical Report (PDF)</a> — full methodology, tables, and benchmark evaluation.</li><li><a href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer/tree/main/output">Dataset &amp; Annotations</a> — refined 2D boxes, 3D trajectories, camera corrections, and clock offsets.</li><li><a href="https://github.com/Ritabrata-Chakraborty/Flight-Viewer">Code (GitHub)</a> — interactive viewer, evaluation scripts, and fine-tuned weights.</li><li><a href="https://ritabrata-chakraborty.github.io/Broadcast-to-3D-Ball-Flights/">Related Paper</a> — From Broadcast Video to 3D Soccer Ball Flights.</li></ul>
   </div>
 </section>
 
+<section id="citation" class="page-section">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Reference</span>
+        <h2>Citation</h2>
+      </div>
+      <button class="copy" type="button" onclick="var pre=this.closest('section').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){var b=this;b.textContent='Copied';setTimeout(function(){b.textContent='Copy BibTeX'},1500)}.bind(this))">Copy BibTeX</button>
+    </div>
+    <pre id="bib">@misc{chakraborty2026flightviewer,
+  title        = {Refined Ball Flights for the Legia--Piast Match},
+  author       = {Chakraborty, Ritabrata},
+  year         = {2026},
+  howpublished = {\url{https://ritabrata-chakraborty.github.io/Portfolio/flight-viewer/}},
+  note         = {Dataset and benchmark companion to Broadcast-to-3D-Ball-Flights}
+}</pre>
+  </div>
+</section>
+
+<section id="license" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Terms</span>
+      <h2>License &amp; Notes</h2>
+    </div>
+    <p class="note" style="margin-top:0"><b>Non-Commercial Research Only.</b> Code, refined annotations, and fine-tuned weights in the Flight Viewer repository are provided for non-commercial research and educational use only.</p><p class="note"><b>Original Match Data.</b> Match videos and image frames are not redistributed; please contact Grad <i>et al.</i> [1] directly. Reference: Ł. Grad, K. M. Czajkowski, and A. Varashylau, &ldquo;Physics-based 3D ball trajectory reconstruction from monocular soccer video: A multi-model benchmark,&rdquo; in <i>Proc. IEEE/CVF CVPR Workshops</i>, 2026, pp. 9940–9948.</p>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
