@@ -127,18 +127,25 @@ export function Section({
 export function FilteredList<T>({
   items,
   categories,
+  order = [],
   noun,
   className,
   render,
 }: {
   items: T[];
   categories: (item: T) => string[];
+  order?: string[];
   noun: string;
   className: string;
   render: (item: T) => ReactNode;
 }) {
   const [selected, setSelected] = useState("All");
-  const options = ["All", ...new Set(items.flatMap(categories))];
+  const seen = [...new Set(items.flatMap(categories))];
+  const ordered = [
+    ...order.filter((item) => seen.includes(item)),
+    ...seen.filter((item) => !order.includes(item)),
+  ];
+  const options = ["All", ...ordered];
   const visible = items.filter(
     (item) => selected === "All" || categories(item).includes(selected),
   );

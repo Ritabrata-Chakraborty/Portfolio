@@ -260,6 +260,7 @@ export default function App() {
           <FilteredList
             items={data.projects}
             categories={(item) => item.tags ?? []}
+            order={["Robotics", "Vision"]}
             noun="project"
             className="project-grid"
             render={(project) => (
