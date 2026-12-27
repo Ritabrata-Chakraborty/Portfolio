@@ -218,7 +218,8 @@ export const portfolioData = {
       links: {
         paper:
           "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing",
-        code: "https://github.com/Ritabrata-Chakraborty/Quadcopter-RL-Off-Policy-Velocity-Control",
+        project: "https://ritabrata-chakraborty.github.io/MC-NAV/",
+        code: "https://github.com/Ritabrata-Chakraborty/MC-NAV",
       },
     },
     {
@@ -762,7 +763,8 @@ export const portfolioData = {
       links: {
         paper:
           "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing",
-        code: "https://github.com/Ritabrata-Chakraborty/Quadcopter-RL-Off-Policy-Velocity-Control",
+        project: "https://ritabrata-chakraborty.github.io/MC-NAV/",
+        code: "https://github.com/Ritabrata-Chakraborty/MC-NAV",
       },
       tags: ["Robotics"],
     },
