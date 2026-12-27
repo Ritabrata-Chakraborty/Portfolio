@@ -744,7 +744,7 @@ export const portfolioData = {
     },
     {
       title: "Flight Viewer — 3D Airborne Soccer Ball Flights Dataset",
-      image: "proj-contacts-depth.webp",
+      image: "proj-flight-viewer.webp",
       links: {
         project:
           "https://ritabrata-chakraborty.github.io/Portfolio/flight-viewer/",
