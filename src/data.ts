@@ -214,7 +214,7 @@ export const portfolioData = {
       status: "Manuscript in Preparation for IEEE T-AI",
       year: "2026",
       type: "Journal",
-      image: "proj-rl.webp",
+      image: "proj-mcnav.webp",
       links: {
         paper:
           "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing",
@@ -471,7 +471,7 @@ export const portfolioData = {
       projects: [
         {
           title:
-            "Off-Policy Multi-Critic RL with Reward Decomposition for Indoor Exploration",
+            "Multi-Critic RL with Reward Decomposition for Indoor Exploration",
         },
         {
           title: "Monocular Vision-Based UAV Navigation for Orchard Monitoring",
@@ -758,8 +758,8 @@ export const portfolioData = {
     },
     {
       title:
-        "Off-Policy Multi-Critic RL with Reward Decomposition for Indoor Exploration",
-      image: "proj-rl.webp",
+        "Multi-Critic RL with Reward Decomposition for Indoor Exploration",
+      image: "proj-mcnav.webp",
       links: {
         paper:
           "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing",
