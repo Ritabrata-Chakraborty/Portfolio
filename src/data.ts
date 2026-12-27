@@ -743,6 +743,15 @@ export const portfolioData = {
       tags: ["Vision"],
     },
     {
+      title: "Flight Viewer — 3D Airborne Soccer Ball Flights Dataset",
+      image: "proj-contacts-depth.webp",
+      links: {
+        dataset:
+          "https://github.com/Ritabrata-Chakraborty/Flight-Viewer/tree/main",
+      },
+      tags: ["Dataset"],
+    },
+    {
       title:
         "Off-Policy Multi-Critic RL with Reward Decomposition for Indoor Exploration",
       image: "proj-rl.webp",
