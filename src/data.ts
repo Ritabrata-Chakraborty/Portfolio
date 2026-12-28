@@ -25,7 +25,7 @@ export const portfolioData = {
       institutionLink: "https://www.upenn.edu/",
       location: "Philadelphia, USA",
       degree: "M.S.E in Robotics",
-      gpa: "-/4.0",
+      gpa: "4.0/4.0",
       duration: "Aug '26 – May '28",
       achievements: [
         "Deputy Director of Academic Programming — Graduate and Professional Student Assembly (GAPSA)",
