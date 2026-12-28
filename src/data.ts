@@ -770,6 +770,13 @@ export const portfolioData = {
     },
     {
       title:
+        "Wearable Carbon-Fiber Exoskeleton Snake Arms (EXO-C14 & EXO-I26)",
+      image: "proj-snake.webp",
+      links: {},
+      tags: ["Robotics", "Design", "Simulation"],
+    },
+    {
+      title:
         "3D Lunar Surface Modeling from DEM Data — ISRO Immersion Challenge 2024",
       image: "proj-lunar.webp",
       links: {
