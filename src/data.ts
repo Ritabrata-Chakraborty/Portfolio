@@ -772,7 +772,9 @@ export const portfolioData = {
       title:
         "Wearable Carbon-Fiber Exoskeleton Snake Arms (EXO-C14 & EXO-I26)",
       image: "proj-snake.webp",
-      links: {},
+      links: {
+        code: "https://github.com/Ritabrata-Chakraborty/Wearable-Exoskeleton-Snake-Arms",
+      },
       tags: ["Robotics", "Design", "Simulation"],
     },
     {
