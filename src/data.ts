@@ -217,7 +217,7 @@ export const portfolioData = {
       image: "proj-mcnav.webp",
       links: {
         project: "https://ritabrata-chakraborty.github.io/MC-NAV/",
-        code: "https://github.com/Ritabrata-Chakraborty/MC-NAV",
+        code: "https://github.com/Ritabrata-Chakraborty/MC-NAV/tree/iter-3",
       },
     },
     {
@@ -760,7 +760,7 @@ export const portfolioData = {
       image: "proj-mcnav.webp",
       links: {
         project: "https://ritabrata-chakraborty.github.io/MC-NAV/",
-        code: "https://github.com/Ritabrata-Chakraborty/MC-NAV",
+        code: "https://github.com/Ritabrata-Chakraborty/MC-NAV/tree/iter-3",
       },
       tags: ["Robotics"],
     },
