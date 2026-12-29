@@ -42,6 +42,10 @@ DRL Exploration. Subject Matter Expert experience and competitive exam results s
 absent. Peer-review entries have no images. GRASP risk-aware work and NUS
 Vision-Attention work have no project cards; KU Leuven physics-informed card stays hidden.
 Use project titles from the resume's work items, not related publication titles.
+MC-NAV publication and project cards describe the current solo work (thrust and body-rate
+flight among moving obstacles), with R. Chakraborty as sole author and
+no link to the old velocity-control draft. The CSIR-CEERI experience keeps its original
+multi-critic item, which is the earlier work.
 Railgun has no code link. Do not expose credentials or passwords in public files.
 
 ## Git

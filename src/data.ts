@@ -207,8 +207,8 @@ export const portfolioData = {
     },
     {
       title:
-        "Multi-Critic Off-Policy Reinforcement Learning for Quadrotor Velocity Control in Unknown Indoor Environments.",
-      authors: "R. Chakraborty, and K. Kishore",
+        "When Do Multiple Critics Help Fast Quadrotor Flight Through Moving Obstacles?",
+      authors: "R. Chakraborty",
       venue: "IEEE Transactions on Artificial Intelligence (T-AI)",
       shortVenue: "IEEE T-AI",
       status: "Manuscript in Preparation for IEEE T-AI",
@@ -216,8 +216,6 @@ export const portfolioData = {
       type: "Journal",
       image: "proj-mcnav.webp",
       links: {
-        paper:
-          "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing",
         project: "https://ritabrata-chakraborty.github.io/MC-NAV/",
         code: "https://github.com/Ritabrata-Chakraborty/MC-NAV",
       },
@@ -758,11 +756,9 @@ export const portfolioData = {
     },
     {
       title:
-        "Multi-Critic RL with Reward Decomposition for Indoor Exploration",
+        "Multi-Critic RL for Fast Quadrotor Flight Through Moving Obstacles",
       image: "proj-mcnav.webp",
       links: {
-        paper:
-          "https://drive.google.com/file/d/1wCBw8Mkod9_Q-zyYivNVM8mkOO3psKBZ/view?usp=sharing",
         project: "https://ritabrata-chakraborty.github.io/MC-NAV/",
         code: "https://github.com/Ritabrata-Chakraborty/MC-NAV",
       },
